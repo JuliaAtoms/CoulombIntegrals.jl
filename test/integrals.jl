@@ -12,10 +12,6 @@ function get_Yᵏ(R,k,n,ℓ,n′,ℓ′,Z,orbital_mode,coulomb_mode,V,poissons,a
         ρ = Density(u, v)
         solve!(Π, ρ)
         copy(Π.Y)
-    elseif coulomb_mode == :direct
-        LCk = LazyCoulomb(R,k)
-        M = materialize(applied(*,u',LCk,v))
-        w = M .* r
     else
         throw(ArgumentError("Unknown coulomb_mode $(coulomb_mode)"))
     end
